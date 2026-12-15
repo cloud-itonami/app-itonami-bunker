@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-bunker
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bunkerfuelprocurement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-bunker")
+  (:iri-base "https://itonami.cloud/ns/bunker-fuel-procurement#")
+
+  (class :bunker-fuel-procurement/Vessel
+    (:extends [:kotoba/Resource])
+    (:implements [:bunker-fuel-procurement/DomainGovernedArtifact])
+    (:primary-key :bunker-fuel-procurement/entityId)
+    (:required [:bunker-fuel-procurement/entityId :bunker-fuel-procurement/imoNumber :bunker-fuel-procurement/vesselName :bunker-fuel-procurement/grossTonnage :bunker-fuel-procurement/isEcavessel :bunker-fuel-procurement/lastSurveyDate])
+    (:invariant "sulphurContentPct must not exceed sulphurLimitPct for any compliant record.")
+    (:meaning "Enforces MARPOL Annex VI sulphur content limits based on vessel ECA status."))
+
+  (class :bunker-fuel-procurement/BunkerDeliveryNote
+    (:extends [:kotoba/Resource])
+    (:implements [:bunker-fuel-procurement/DomainGovernedArtifact])
+    (:primary-key :bunker-fuel-procurement/entityId)
+    (:required [:bunker-fuel-procurement/entityId :bunker-fuel-procurement/deliveryNumber :bunker-fuel-procurement/deliveryDate :bunker-fuel-procurement/totalMassKg :bunker-fuel-procurement/supplierName :bunker-fuel-procurement/portOfDelivery])
+    (:invariant "Every BunkerDeliveryNote must have at least one linked FuelSample before compliance evaluation.")
+    (:meaning "Validates that every BDN has at least one associated fuel sample and compliance record."))
+
+  (class :bunker-fuel-procurement/FuelSample
+    (:extends [:kotoba/Resource])
+    (:implements [:bunker-fuel-procurement/DomainGovernedArtifact])
+    (:primary-key :bunker-fuel-procurement/entityId)
+    (:required [:bunker-fuel-procurement/entityId :bunker-fuel-procurement/sampleCode :bunker-fuel-procurement/samplingDate :bunker-fuel-procurement/sulphurContentPct :bunker-fuel-procurement/vanadiumContentPpm :bunker-fuel-procurement/catFinesContentPpm])
+    (:invariant "co2EmissionsTonnes must be non-negative for every FuelConsumptionLog entry.")
+    (:meaning "Aggregates fuel consumption and CO₂ emissions across voyages for a single vessel."))
+
+  (class :bunker-fuel-procurement/MarpolComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:bunker-fuel-procurement/DomainGovernedArtifact])
+    (:primary-key :bunker-fuel-procurement/entityId)
+    (:required [:bunker-fuel-procurement/entityId :bunker-fuel-procurement/assessmentDate :bunker-fuel-procurement/sulphurLimitPct :bunker-fuel-procurement/isCompliant :bunker-fuel-procurement/violationMarginPct])
+    (:invariant "isActive must be true before any BunkerDeliveryNote references the SupplierAgreement.")
+    (:meaning "Manages the lifecycle of supplier agreements ensuring only active agreements are referenced."))
+
+  (class :bunker-fuel-procurement/FuelConsumptionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:bunker-fuel-procurement/DomainGovernedArtifact])
+    (:primary-key :bunker-fuel-procurement/entityId)
+    (:required [:bunker-fuel-procurement/entityId :bunker-fuel-procurement/voyageId :bunker-fuel-procurement/consumedMassKg :bunker-fuel-procurement/co2EmissionsTonnes :bunker-fuel-procurement/logDate :bunker-fuel-procurement/fuelGrade])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A log entry recording fuel consumed by a vessel during a voyage period."))
+
+  (class :bunker-fuel-procurement/SupplierAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:bunker-fuel-procurement/DomainGovernedArtifact])
+    (:primary-key :bunker-fuel-procurement/entityId)
+    (:required [:bunker-fuel-procurement/entityId :bunker-fuel-procurement/agreementNumber :bunker-fuel-procurement/effectiveDate :bunker-fuel-procurement/expiryDate :bunker-fuel-procurement/isActive :bunker-fuel-procurement/pricingBasis])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A contractual agreement between a bunker supplier and a vessel operator for fuel supply."))
+
+  (relation :bunker-fuel-procurement/vesselReceivesDelivery
+    (:from :bunker-fuel-procurement/Vessel)
+    (:to :bunker-fuel-procurement/BunkerDeliveryNote)
+    (:foreign-key :bunker-fuel-procurement/entityId))
+
+  (relation :bunker-fuel-procurement/deliveryYieldsSample
+    (:from :bunker-fuel-procurement/BunkerDeliveryNote)
+    (:to :bunker-fuel-procurement/FuelSample)
+    (:foreign-key :bunker-fuel-procurement/entityId))
+
+  (relation :bunker-fuel-procurement/sampleAssessedForCompliance
+    (:from :bunker-fuel-procurement/FuelSample)
+    (:to :bunker-fuel-procurement/MarpolComplianceRecord)
+    (:foreign-key :bunker-fuel-procurement/entityId))
+
+  (relation :bunker-fuel-procurement/vesselLogsConsumption
+    (:from :bunker-fuel-procurement/Vessel)
+    (:to :bunker-fuel-procurement/FuelConsumptionLog)
+    (:foreign-key :bunker-fuel-procurement/entityId))
+
+  (relation :bunker-fuel-procurement/supplierSuppliesVessel
+    (:from :bunker-fuel-procurement/SupplierAgreement)
+    (:to :bunker-fuel-procurement/Vessel)
+    (:foreign-key :bunker-fuel-procurement/entityId))
+
+  (action :bunker-fuel-procurement/register-bunker-delivery
+    (:target :bunker-fuel-procurement/BunkerDeliveryNote)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new BDN record when fuel is delivered to a vessel."))
+
+  (action :bunker-fuel-procurement/submit-fuel-sample
+    (:target :bunker-fuel-procurement/FuelSample)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new fuel quality test sample with lab analysis results."))
+
+  (action :bunker-fuel-procurement/evaluate-marpol-compliance
+    (:target :bunker-fuel-procurement/MarpolComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assesses a fuel sample against MARPOL Annex VI sulphur limits and records the result."))
+
+  (action :bunker-fuel-procurement/log-voyage-consumption
+    (:target :bunker-fuel-procurement/FuelConsumptionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records fuel consumed and CO₂ emissions for a vessel voyage."))
+
+  (action :bunker-fuel-procurement/activate-supplier-agreement
+    (:target :bunker-fuel-procurement/SupplierAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a supplier agreement as active and sets the effective date."))
+
+)
