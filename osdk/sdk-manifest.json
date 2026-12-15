@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-bunker-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiBunker",
+  "ontologySha256": "b64eb7577b7c6ba3ed59f503c31d47bef360c19147a93a77a270f9334a8730c4",
+  "ontologyMetadataSha256": "33cc95c3ee719ed6f511eec0ddf9c846fe87c074d029eb3a54048483c16ab6de",
+  "sdkTreeSha256": "7958ede3f4b5e804b9d00680511194556393bd5a22f2b9eb2c46142987b66d72",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "073d04492a629226eacd6dcac315feab600b89371c53fe2efbec199c7974c4a9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5bf4eb3b609035e56ef8e661f400eca2f988d5ce72333a6bc18010331a3867e0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a2c30b57c116868331a567bcbe260caaaab39505fd27f8bbeb22c8047a001e3f"
+    },
+    {
+      "path": "sdk/ontology/actions/activateSupplierAgreement.ts",
+      "sha256": "c6bb230252a727103a757ca75e1151220b0df4ecf46d9e633ba07aeaa28c1c68"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateMarpolCompliance.ts",
+      "sha256": "863cd470bf9e2768479c1d66d3383f6f64a2ef53b3b58656885d57474ada084c"
+    },
+    {
+      "path": "sdk/ontology/actions/logVoyageConsumption.ts",
+      "sha256": "248515fa34f4e6fd945553a757ff0148370c777b751d8bca8d1f910ecaa36a66"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBunkerDelivery.ts",
+      "sha256": "43cf262d88e83dd2f4cb20dff8fbc437887e53d2e4c5cd6e5dc73e30d6e9802f"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFuelSample.ts",
+      "sha256": "20a2d11891f9d0fd0f5883ee7a91eb9a90a8815eceb317f015d9e04bc92791b2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "69989f5ba9c0c6ab834ef52f52205e8c04c0dd46bc1ee719a70af8398a0af231"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e7d771f3b2529c6571f2b86965d669e4b272de6addfebfca344ff45e17bf62bb"
+    },
+    {
+      "path": "sdk/ontology/objects/BunkerDeliveryNote.ts",
+      "sha256": "3a1459c2cbf21e6f5039f845f2abd464709973cd10f1c0eecdebe11886e18734"
+    },
+    {
+      "path": "sdk/ontology/objects/FuelConsumptionLog.ts",
+      "sha256": "b49cff56f7f366318e311436c796a84ac7461bbcc0ebc3ade8876e35907958a2"
+    },
+    {
+      "path": "sdk/ontology/objects/FuelSample.ts",
+      "sha256": "753c0fa2e88ffc919e19a3ba5d7ad96166028fea2b47eab86481ff43fd7ef3f3"
+    },
+    {
+      "path": "sdk/ontology/objects/MarpolComplianceRecord.ts",
+      "sha256": "0fae46bff8c8f12d3a5d2d28aef8feb7b380a4a002d38869e44da33353442f70"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplierAgreement.ts",
+      "sha256": "d7f40ac425c9ed1690c018468cc71351c76e1fc3a37818ada7369890ef21dfdb"
+    },
+    {
+      "path": "sdk/ontology/objects/Vessel.ts",
+      "sha256": "a89a6d3ac8c960397e91406db2a287f1d1a3a278e10795fdd4737ead05008f3f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
