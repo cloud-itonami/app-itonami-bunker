@@ -18,25 +18,34 @@ import type {
 
 export namespace BunkerDeliveryNote {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deliveryDate'
-    | 'deliveryNumber'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fuelGrade'
     | 'governanceStatus'
-    | 'portOfDelivery'
-    | 'supplierName'
-    | 'totalMassKg'
+    | 'isCompliant'
+    | 'ontologyVerificationState'
+    | 'quantityMetricTons'
+    | 'repositoryAnchorId'
+    | 'sulphurContentPercent'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly fuelSamples: FuelSample.ObjectSet;
     readonly receivingVessel: $SingleLinkAccessor<Vessel>;
-    readonly sampleRecords: FuelSample.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,12 +58,6 @@ export namespace BunkerDeliveryNote {
      *   display name: 'DeliveryDate'
      */
     readonly deliveryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeliveryNumber'
-     */
-    readonly deliveryNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +79,45 @@ export namespace BunkerDeliveryNote {
     /**
      *   property status: active
      *
+     *   display name: 'FuelGrade'
+     */
+    readonly fuelGrade: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PortOfDelivery'
+     *   display name: 'IsCompliant'
      */
-    readonly portOfDelivery: $PropType['string'] | undefined;
+    readonly isCompliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly supplierName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalMassKg'
+     *   display name: 'QuantityMetricTons'
      */
-    readonly totalMassKg: $PropType['double'] | undefined;
+    readonly quantityMetricTons: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SulphurContentPercent'
+     */
+    readonly sulphurContentPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface BunkerDeliveryNote extends $ObjectTypeDefinition {
     strictProps: BunkerDeliveryNote.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BunkerDeliveryNote';
-    description: 'A BDN document recording the details of a bunker fuel delivery to a vessel.';
-    displayName: 'BDN (Bunker Delivery Note)';
+    description: 'A BDN recording the receipt of bunker fuel at a vessel, including quantity, grade, and supplier details.';
+    displayName: 'Bunker Delivery Note';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +169,25 @@ export interface BunkerDeliveryNote extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      fuelSamples: $ObjectMetadata.Link<FuelSample, true>;
       receivingVessel: $ObjectMetadata.Link<Vessel, false>;
-      sampleRecords: $ObjectMetadata.Link<FuelSample, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,12 +200,6 @@ export interface BunkerDeliveryNote extends $ObjectTypeDefinition {
        *   display name: 'DeliveryDate'
        */
       deliveryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeliveryNumber'
-       */
-      deliveryNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +221,45 @@ export interface BunkerDeliveryNote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FuelGrade'
+       */
+      fuelGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PortOfDelivery'
+       *   display name: 'IsCompliant'
        */
-      portOfDelivery: $PropertyDef<'string', 'nullable', 'single'>;
+      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierName'
+       *   display name: 'OntologyVerificationState'
        */
-      supplierName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalMassKg'
+       *   display name: 'QuantityMetricTons'
        */
-      totalMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      quantityMetricTons: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SulphurContentPercent'
+       */
+      sulphurContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

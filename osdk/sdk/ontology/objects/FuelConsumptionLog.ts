@@ -17,15 +17,18 @@ import type {
 
 export namespace FuelConsumptionLog {
   export type PropertyKeys =
-    | 'co2EmissionsTonnes'
-    | 'consumedMassKg'
+    | 'canonicalTargetId'
+    | 'co2EmissionTons'
+    | 'consumptionMetricTons'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fuelGrade'
     | 'governanceStatus'
+    | 'isVerified'
     | 'logDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'voyageId';
@@ -38,15 +41,21 @@ export namespace FuelConsumptionLog {
     /**
      *   property status: active
      *
-     *   display name: 'Co2EmissionsTonnes'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly co2EmissionsTonnes: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsumedMassKg'
+     *   display name: 'Co2EmissionTons'
      */
-    readonly consumedMassKg: $PropType['double'] | undefined;
+    readonly co2EmissionTons: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsumptionMetricTons'
+     */
+    readonly consumptionMetricTons: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +83,33 @@ export namespace FuelConsumptionLog {
     /**
      *   property status: active
      *
-     *   display name: 'FuelGrade'
-     */
-    readonly fuelGrade: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LogDate'
      */
     readonly logDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface FuelConsumptionLog extends $ObjectTypeDefinition {
     strictProps: FuelConsumptionLog.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FuelConsumptionLog';
-    description: 'A log entry recording fuel consumed by a vessel during a voyage period.';
+    description: 'A log entry recording fuel consumed by a vessel during a voyage, used for CO2 emission aggregation.';
     displayName: 'Fuel Consumption Log';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface FuelConsumptionLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       loggedVessel: $ObjectMetadata.Link<Vessel, false>;
@@ -161,15 +182,21 @@ export interface FuelConsumptionLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Co2EmissionsTonnes'
+       *   display name: 'CanonicalTargetId'
        */
-      co2EmissionsTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsumedMassKg'
+       *   display name: 'Co2EmissionTons'
        */
-      consumedMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      co2EmissionTons: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsumptionMetricTons'
+       */
+      consumptionMetricTons: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +224,33 @@ export interface FuelConsumptionLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuelGrade'
-       */
-      fuelGrade: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LogDate'
        */
       logDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

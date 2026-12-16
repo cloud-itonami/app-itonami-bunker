@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitFuelSample {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catFinesContentPpm: {
-      displayName: 'CatFinesContentPpm';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catFinesResultPpm: {
+      displayName: 'CatFinesResultPpm';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -47,20 +53,32 @@ export namespace submitFuelSample {
       nullable: false;
       type: 'string';
     };
-    sampleCode: {
-      displayName: 'SampleCode';
+    isQualityPass: {
+      displayName: 'IsQualityPass';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    samplingDate: {
-      displayName: 'SamplingDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sampleDate: {
+      displayName: 'SampleDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    sulphurContentPct: {
-      displayName: 'SulphurContentPct';
+    sulphurResultPercent: {
+      displayName: 'SulphurResultPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -77,19 +95,21 @@ export namespace submitFuelSample {
       nullable: false;
       type: 'string';
     };
-    vanadiumContentPpm: {
-      displayName: 'VanadiumContentPpm';
+    vanadiumResultPpm: {
+      displayName: 'VanadiumResultPpm';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
   };
 
   /**
-   * Records a new fuel quality test sample with lab analysis results.
+   * Records a laboratory fuel sample with sulphur, vanadium, and cat fines analysis results linked to a delivery.
    */
   export interface Params {
-    readonly catFinesContentPpm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catFinesResultPpm?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +121,27 @@ export namespace submitFuelSample {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sampleCode: ActionParam.PrimitiveType<'string'>;
+    readonly isQualityPass?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly samplingDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sulphurContentPct: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sampleDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly sulphurResultPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly vanadiumContentPpm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly vanadiumResultPpm: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a new fuel quality test sample with lab analysis results.
+     * Records a laboratory fuel sample with sulphur, vanadium, and cat fines analysis results linked to a delivery.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitFuelSample.Params,
@@ -132,29 +156,32 @@ export namespace submitFuelSample {
 }
 
 /**
- * Records a new fuel quality test sample with lab analysis results.
+ * Records a laboratory fuel sample with sulphur, vanadium, and cat fines analysis results linked to a delivery.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [catFinesContentPpm]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [catFinesResultPpm]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} sampleCode
- * @param {ActionParam.PrimitiveType<"timestamp">} samplingDate
- * @param {ActionParam.PrimitiveType<"double">} sulphurContentPct
+ * @param {ActionParam.PrimitiveType<"boolean">} [isQualityPass]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sampleDate
+ * @param {ActionParam.PrimitiveType<"double">} sulphurResultPercent
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [vanadiumContentPpm]
+ * @param {ActionParam.PrimitiveType<"double">} vanadiumResultPpm
  */
 export interface submitFuelSample extends ActionDefinition<submitFuelSample.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitFuelSample';
-    description: 'Records a new fuel quality test sample with lab analysis results.';
+    description: 'Records a laboratory fuel sample with sulphur, vanadium, and cat fines analysis results linked to a delivery.';
     displayName: 'Submit Fuel Sample';
     modifiedEntities: {
       FuelSample: {

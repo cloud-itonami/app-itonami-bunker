@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-bunker under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objVessel = defineObject({
   apiName: "Vessel",
   displayName: "Vessel",
   pluralDisplayName: "Vessels",
-  description: "A maritime vessel that consumes bunker fuel and is subject to MARPOL sulphur regulations.",
+  description: "A maritime vessel that consumes bunker fuel and is subject to MARPOL Annex VI sulphur emission limits.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,12 +137,15 @@ export const objVessel = defineObject({
     imoNumber: str(),
     vesselName: str(),
     grossTonnage: dbl(),
-    isEcavessel: bool(),
+    isEcaVessel: bool(),
     lastSurveyDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,23 +153,26 @@ export const objVessel = defineObject({
 
 export const objBunkerDeliveryNote = defineObject({
   apiName: "BunkerDeliveryNote",
-  displayName: "BDN (Bunker Delivery Note)",
-  pluralDisplayName: "BDN (Bunker Delivery Note)s",
-  description: "A BDN document recording the details of a bunker fuel delivery to a vessel.",
+  displayName: "Bunker Delivery Note",
+  pluralDisplayName: "Bunker Delivery Notes",
+  description: "A BDN recording the receipt of bunker fuel at a vessel, including quantity, grade, and supplier details.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    deliveryNumber: str(),
     deliveryDate: ts(),
-    totalMassKg: dbl(),
-    supplierName: str(),
-    portOfDelivery: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fuelGrade: str(),
+    quantityMetricTons: dbl(),
+    sulphurContentPercent: dbl(),
+    isCompliant: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +182,24 @@ export const objFuelSample = defineObject({
   apiName: "FuelSample",
   displayName: "Fuel Sample",
   pluralDisplayName: "Fuel Samples",
-  description: "A quality test sample taken from a bunker delivery for laboratory analysis.",
+  description: "A quality test sample taken from a bunker delivery for laboratory analysis of sulphur, vanadium, and cat fines.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sampleCode: str(),
-    samplingDate: ts(),
-    sulphurContentPct: dbl(),
-    vanadiumContentPpm: dbl(),
-    catFinesContentPpm: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sampleDate: ts(),
+    sulphurResultPercent: dbl(),
+    vanadiumResultPpm: dbl(),
+    catFinesResultPpm: dbl(),
+    isQualityPass: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,44 +209,24 @@ export const objMarpolComplianceRecord = defineObject({
   apiName: "MarpolComplianceRecord",
   displayName: "MARPOL Compliance Record",
   pluralDisplayName: "MARPOL Compliance Records",
-  description: "A record evaluating whether a fuel sample meets MARPOL Annex VI sulphur limits.",
+  description: "A regulatory compliance record evaluating a vessel's fuel against MARPOL Annex VI sulphur emission thresholds.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     assessmentDate: ts(),
-    sulphurLimitPct: dbl(),
+    sulphurLimitPercent: dbl(),
+    measuredSulphurPercent: dbl(),
     isCompliant: bool(),
-    violationMarginPct: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFuelConsumptionLog = defineObject({
-  apiName: "FuelConsumptionLog",
-  displayName: "Fuel Consumption Log",
-  pluralDisplayName: "Fuel Consumption Logs",
-  description: "A log entry recording fuel consumed by a vessel during a voyage period.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    voyageId: str(),
-    consumedMassKg: dbl(),
-    co2EmissionsTonnes: dbl(),
-    logDate: ts(),
-    fuelGrade: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    violationSeverity: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,21 +236,51 @@ export const objSupplierAgreement = defineObject({
   apiName: "SupplierAgreement",
   displayName: "Supplier Agreement",
   pluralDisplayName: "Supplier Agreements",
-  description: "A contractual agreement between a bunker supplier and a vessel operator for fuel supply.",
+  description: "A contractual agreement between a bunker fuel supplier and a vessel operator governing supply terms and pricing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    agreementNumber: str(),
-    effectiveDate: ts(),
-    expiryDate: ts(),
+    supplierName: str(),
+    contractStart: ts(),
+    contractEnd: ts(),
+    agreedVolumeMetricTons: dbl(),
     isActive: bool(),
-    pricingBasis: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFuelConsumptionLog = defineObject({
+  apiName: "FuelConsumptionLog",
+  displayName: "Fuel Consumption Log",
+  pluralDisplayName: "Fuel Consumption Logs",
+  description: "A log entry recording fuel consumed by a vessel during a voyage, used for CO2 emission aggregation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    voyageId: str(),
+    consumptionMetricTons: dbl(),
+    co2EmissionTons: dbl(),
+    logDate: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -228,9 +291,9 @@ export const linkVesselReceivesDelivery = defineLink({
   one: {
     object: objVessel,
     metadata: {
-      apiName: "deliveredBdnRecords",
-      displayName: "deliveredBdnRecords",
-      pluralDisplayName: "deliveredBdnRecords",
+      apiName: "deliveryNotes",
+      displayName: "deliveryNotes",
+      pluralDisplayName: "deliveryNotes",
       visibility: "NORMAL",
     },
   },
@@ -246,14 +309,14 @@ export const linkVesselReceivesDelivery = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeliveryYieldsSample = defineLink({
-  apiName: "deliveryYieldsSample",
+export const linkDeliveryHasSample = defineLink({
+  apiName: "deliveryHasSample",
   one: {
     object: objBunkerDeliveryNote,
     metadata: {
-      apiName: "sampleRecords",
-      displayName: "sampleRecords",
-      pluralDisplayName: "sampleRecords",
+      apiName: "fuelSamples",
+      displayName: "fuelSamples",
+      pluralDisplayName: "fuelSamples",
       visibility: "NORMAL",
     },
   },
@@ -269,8 +332,8 @@ export const linkDeliveryYieldsSample = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSampleAssessedForCompliance = defineLink({
-  apiName: "sampleAssessedForCompliance",
+export const linkSampleAssessesCompliance = defineLink({
+  apiName: "sampleAssessesCompliance",
   one: {
     object: objFuelSample,
     metadata: {
@@ -292,37 +355,14 @@ export const linkSampleAssessedForCompliance = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkVesselLogsConsumption = defineLink({
-  apiName: "vesselLogsConsumption",
-  one: {
-    object: objVessel,
-    metadata: {
-      apiName: "consumptionLogEntries",
-      displayName: "consumptionLogEntries",
-      pluralDisplayName: "consumptionLogEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objFuelConsumptionLog,
-    metadata: {
-      apiName: "loggedVessel",
-      displayName: "loggedVessel",
-      pluralDisplayName: "loggedVessel",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
 export const linkSupplierSuppliesVessel = defineLink({
   apiName: "supplierSuppliesVessel",
   one: {
     object: objSupplierAgreement,
     metadata: {
-      apiName: "coveredVessels",
-      displayName: "coveredVessels",
-      pluralDisplayName: "coveredVessels",
+      apiName: "suppliedVessels",
+      displayName: "suppliedVessels",
+      pluralDisplayName: "suppliedVessels",
       visibility: "NORMAL",
     },
   },
@@ -338,17 +378,86 @@ export const linkSupplierSuppliesVessel = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkVesselLogsConsumption = defineLink({
+  apiName: "vesselLogsConsumption",
+  one: {
+    object: objVessel,
+    metadata: {
+      apiName: "consumptionLogs",
+      displayName: "consumptionLogs",
+      pluralDisplayName: "consumptionLogs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFuelConsumptionLog,
+    metadata: {
+      apiName: "loggedVessel",
+      displayName: "loggedVessel",
+      pluralDisplayName: "loggedVessel",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "bunkerFuelProcurementToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "bunkerFuelProcurementGovernedRecords",
+      displayName: "bunkerFuelProcurementGovernedRecords",
+      pluralDisplayName: "bunkerFuelProcurementGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVessel,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "bunkerFuelProcurementToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "bunkerFuelProcurementDomainItems",
+      displayName: "bunkerFuelProcurementDomainItems",
+      pluralDisplayName: "bunkerFuelProcurementDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVessel,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterBunkerDelivery = defineCreateObjectAction({
   objectType: objBunkerDeliveryNote,
   apiName: "register-bunker-delivery",
   displayName: "Register Bunker Delivery",
-  description: "Creates a new BDN record when fuel is delivered to a vessel.",
+  description: "Creates a new Bunker Delivery Note record when fuel is received at a vessel, capturing grade, quantity, and initial sulphur content.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    deliveryNumber: reqStr(),
     deliveryDate: reqTs(),
-    totalMassKg: reqDbl(),
+    fuelGrade: reqStr(),
+    quantityMetricTons: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,13 +470,13 @@ export const actionSubmitFuelSample = defineCreateObjectAction({
   objectType: objFuelSample,
   apiName: "submit-fuel-sample",
   displayName: "Submit Fuel Sample",
-  description: "Records a new fuel quality test sample with lab analysis results.",
+  description: "Records a laboratory fuel sample with sulphur, vanadium, and cat fines analysis results linked to a delivery.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sampleCode: reqStr(),
-    samplingDate: reqTs(),
-    sulphurContentPct: reqDbl(),
+    sampleDate: reqTs(),
+    sulphurResultPercent: reqDbl(),
+    vanadiumResultPpm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,32 +489,13 @@ export const actionEvaluateMarpolCompliance = defineCreateObjectAction({
   objectType: objMarpolComplianceRecord,
   apiName: "evaluate-marpol-compliance",
   displayName: "Evaluate MARPOL Compliance",
-  description: "Assesses a fuel sample against MARPOL Annex VI sulphur limits and records the result.",
+  description: "Assesses a vessel's fuel samples against MARPOL Annex VI sulphur limits (0.50% general waters, 0.10% ECA) and records compliance status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     assessmentDate: reqTs(),
-    sulphurLimitPct: reqDbl(),
-    isCompliant: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionLogVoyageConsumption = defineCreateObjectAction({
-  objectType: objFuelConsumptionLog,
-  apiName: "log-voyage-consumption",
-  displayName: "Log Voyage Consumption",
-  description: "Records fuel consumed and CO₂ emissions for a vessel voyage.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    voyageId: reqStr(),
-    consumedMassKg: reqDbl(),
-    co2EmissionsTonnes: reqDbl(),
+    sulphurLimitPercent: reqDbl(),
+    measuredSulphurPercent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +508,32 @@ export const actionActivateSupplierAgreement = defineCreateObjectAction({
   objectType: objSupplierAgreement,
   apiName: "activate-supplier-agreement",
   displayName: "Activate Supplier Agreement",
-  description: "Marks a supplier agreement as active and sets the effective date.",
+  description: "Activates a supplier agreement, making it eligible for bunker fuel deliveries under the contracted terms.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    agreementNumber: reqStr(),
-    effectiveDate: reqTs(),
-    expiryDate: reqTs(),
+    supplierName: reqStr(),
+    contractStart: reqTs(),
+    contractEnd: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionLogVoyageConsumption = defineCreateObjectAction({
+  objectType: objFuelConsumptionLog,
+  apiName: "log-voyage-consumption",
+  displayName: "Log Voyage Consumption",
+  description: "Records fuel consumed by a vessel during a voyage along with estimated CO2 emissions for aggregation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    voyageId: reqStr(),
+    consumptionMetricTons: reqDbl(),
+    co2EmissionTons: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

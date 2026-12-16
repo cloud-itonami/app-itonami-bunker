@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-supplier-agreement": {
       "apiName": "activate-supplier-agreement",
-      "description": "Marks a supplier agreement as active and sets the effective date.",
+      "description": "Activates a supplier agreement, making it eligible for bunker fuel deliveries under the contracted terms.",
       "displayName": "Activate Supplier Agreement",
       "operations": [
         {
@@ -11,12 +11,39 @@
         }
       ],
       "parameters": {
-        "agreementNumber": {
+        "agreedVolumeMetricTons": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AgreedVolumeMetricTons",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgreementNumber",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractEnd": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ContractEnd",
+          "required": true,
+          "typeClasses": []
+        },
+        "contractStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ContractStart",
           "required": true,
           "typeClasses": []
         },
@@ -26,15 +53,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "effectiveDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EffectiveDate",
           "required": true,
           "typeClasses": []
         },
@@ -83,15 +101,6 @@
             }
           }
         },
-        "expiryDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiryDate",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -136,13 +145,31 @@
           "required": false,
           "typeClasses": []
         },
-        "pricingBasis": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PricingBasis",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "supplierName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupplierName",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "evaluate-marpol-compliance": {
       "apiName": "evaluate-marpol-compliance",
-      "description": "Assesses a fuel sample against MARPOL Annex VI sulphur limits and records the result.",
+      "description": "Assesses a vessel's fuel samples against MARPOL Annex VI sulphur limits (0.50% general waters, 0.10% ECA) and records compliance status.",
       "displayName": "Evaluate MARPOL Compliance",
       "operations": [
         {
@@ -185,6 +212,15 @@
           "description": "",
           "displayName": "AssessmentDate",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -282,15 +318,42 @@
           },
           "description": "",
           "displayName": "IsCompliant",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "sulphurLimitPct": {
+        "measuredSulphurPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SulphurLimitPct",
+          "displayName": "MeasuredSulphurPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sulphurLimitPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SulphurLimitPercent",
           "required": true,
           "typeClasses": []
         },
@@ -312,12 +375,12 @@
           "required": true,
           "typeClasses": []
         },
-        "violationMarginPct": {
+        "violationSeverity": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ViolationMarginPct",
+          "displayName": "ViolationSeverity",
           "required": false,
           "typeClasses": []
         }
@@ -327,7 +390,7 @@
     },
     "log-voyage-consumption": {
       "apiName": "log-voyage-consumption",
-      "description": "Records fuel consumed and CO₂ emissions for a vessel voyage.",
+      "description": "Records fuel consumed by a vessel during a voyage along with estimated CO2 emissions for aggregation.",
       "displayName": "Log Voyage Consumption",
       "operations": [
         {
@@ -336,21 +399,30 @@
         }
       ],
       "parameters": {
-        "co2EmissionsTonnes": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "co2EmissionTons": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "Co2EmissionsTonnes",
+          "displayName": "Co2EmissionTons",
           "required": true,
           "typeClasses": []
         },
-        "consumedMassKg": {
+        "consumptionMetricTons": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ConsumedMassKg",
+          "displayName": "ConsumptionMetricTons",
           "required": true,
           "typeClasses": []
         },
@@ -360,6 +432,191 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "logDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LogDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "voyageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoyageId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.log-voyage-consumption",
+      "status": "ACTIVE"
+    },
+    "register-bunker-delivery": {
+      "apiName": "register-bunker-delivery",
+      "description": "Creates a new Bunker Delivery Note record when fuel is received at a vessel, capturing grade, quantity, and initial sulphur content.",
+      "displayName": "Register Bunker Delivery",
+      "operations": [
+        {
+          "objectTypeApiName": "BunkerDeliveryNote",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deliveryDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeliveryDate",
           "required": true,
           "typeClasses": []
         },
@@ -414,7 +671,7 @@
           },
           "description": "",
           "displayName": "FuelGrade",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -452,189 +709,49 @@
             }
           }
         },
-        "logDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LogDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "voyageId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VoyageId",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.log-voyage-consumption",
-      "status": "ACTIVE"
-    },
-    "register-bunker-delivery": {
-      "apiName": "register-bunker-delivery",
-      "description": "Creates a new BDN record when fuel is delivered to a vessel.",
-      "displayName": "Register Bunker Delivery",
-      "operations": [
-        {
-          "objectTypeApiName": "BunkerDeliveryNote",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deliveryDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeliveryDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "deliveryNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeliveryNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
+        "isCompliant": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "portOfDelivery": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PortOfDelivery",
+          "displayName": "IsCompliant",
           "required": false,
           "typeClasses": []
         },
-        "supplierName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupplierName",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalMassKg": {
+        "quantityMetricTons": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TotalMassKg",
+          "displayName": "QuantityMetricTons",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sulphurContentPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SulphurContentPercent",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +778,7 @@
     },
     "submit-fuel-sample": {
       "apiName": "submit-fuel-sample",
-      "description": "Records a new fuel quality test sample with lab analysis results.",
+      "description": "Records a laboratory fuel sample with sulphur, vanadium, and cat fines analysis results linked to a delivery.",
       "displayName": "Submit Fuel Sample",
       "operations": [
         {
@@ -670,12 +787,21 @@
         }
       ],
       "parameters": {
-        "catFinesContentPpm": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catFinesResultPpm": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CatFinesContentPpm",
+          "displayName": "CatFinesResultPpm",
           "required": false,
           "typeClasses": []
         },
@@ -768,30 +894,48 @@
             }
           }
         },
-        "sampleCode": {
+        "isQualityPass": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsQualityPass",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SampleCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "samplingDate": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sampleDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SamplingDate",
+          "displayName": "SampleDate",
           "required": true,
           "typeClasses": []
         },
-        "sulphurContentPct": {
+        "sulphurResultPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SulphurContentPct",
+          "displayName": "SulphurResultPercent",
           "required": true,
           "typeClasses": []
         },
@@ -813,13 +957,13 @@
           "required": true,
           "typeClasses": []
         },
-        "vanadiumContentPpm": {
+        "vanadiumResultPpm": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "VanadiumContentPpm",
-          "required": false,
+          "displayName": "VanadiumResultPpm",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -829,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-bunker under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BunkerDeliveryNote": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,10 +1093,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "sampleRecords",
+          "apiName": "fuelSamples",
           "cardinality": "MANY",
-          "displayName": "sampleRecords",
-          "linkTypeRid": "ri.BunkerDeliveryNote.delivery-yields-sample.FuelSample",
+          "displayName": "fuelSamples",
+          "linkTypeRid": "ri.BunkerDeliveryNote.delivery-has-sample.FuelSample",
           "objectTypeApiName": "FuelSample",
           "status": "ACTIVE"
         }
@@ -969,8 +1105,8 @@
         "aliases": [],
         "apiName": "BunkerDeliveryNote",
         "datasources": [],
-        "description": "A BDN document recording the details of a bunker fuel delivery to a vessel.",
-        "displayName": "BDN (Bunker Delivery Note)",
+        "description": "A BDN recording the receipt of bunker fuel at a vessel, including quantity, grade, and supplier details.",
+        "displayName": "Bunker Delivery Note",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -979,6 +1115,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BunkerDeliveryNote.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -997,18 +1145,6 @@
             },
             "displayName": "DeliveryDate",
             "rid": "ri.BunkerDeliveryNote.deliveryDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "deliveryNumber": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeliveryNumber",
-            "rid": "ri.BunkerDeliveryNote.deliveryNumber",
             "status": {
               "type": "active"
             },
@@ -1051,6 +1187,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fuelGrade": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FuelGrade",
+            "rid": "ri.BunkerDeliveryNote.fuelGrade",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1063,36 +1211,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "portOfDelivery": {
+          "isCompliant": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PortOfDelivery",
-            "rid": "ri.BunkerDeliveryNote.portOfDelivery",
+            "displayName": "IsCompliant",
+            "rid": "ri.BunkerDeliveryNote.isCompliant",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supplierName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SupplierName",
-            "rid": "ri.BunkerDeliveryNote.supplierName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BunkerDeliveryNote.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalMassKg": {
+          "quantityMetricTons": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TotalMassKg",
-            "rid": "ri.BunkerDeliveryNote.totalMassKg",
+            "displayName": "QuantityMetricTons",
+            "rid": "ri.BunkerDeliveryNote.quantityMetricTons",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BunkerDeliveryNote.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sulphurContentPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SulphurContentPercent",
+            "rid": "ri.BunkerDeliveryNote.sulphurContentPercent",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1305,7 @@
     "FuelConsumptionLog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1155,7 +1327,7 @@
         "aliases": [],
         "apiName": "FuelConsumptionLog",
         "datasources": [],
-        "description": "A log entry recording fuel consumed by a vessel during a voyage period.",
+        "description": "A log entry recording fuel consumed by a vessel during a voyage, used for CO2 emission aggregation.",
         "displayName": "Fuel Consumption Log",
         "icon": {
           "color": "#2D72D2",
@@ -1165,24 +1337,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "co2EmissionsTonnes": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Co2EmissionsTonnes",
-            "rid": "ri.FuelConsumptionLog.co2EmissionsTonnes",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FuelConsumptionLog.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consumedMassKg": {
+          "co2EmissionTons": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ConsumedMassKg",
-            "rid": "ri.FuelConsumptionLog.consumedMassKg",
+            "displayName": "Co2EmissionTons",
+            "rid": "ri.FuelConsumptionLog.co2EmissionTons",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consumptionMetricTons": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConsumptionMetricTons",
+            "rid": "ri.FuelConsumptionLog.consumptionMetricTons",
             "status": {
               "type": "active"
             },
@@ -1237,18 +1421,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fuelGrade": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FuelGrade",
-            "rid": "ri.FuelConsumptionLog.fuelGrade",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1261,12 +1433,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.FuelConsumptionLog.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "logDate": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "LogDate",
             "rid": "ri.FuelConsumptionLog.logDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FuelConsumptionLog.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FuelConsumptionLog.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1319,7 +1527,7 @@
     "FuelSample": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1332,7 +1540,7 @@
           "cardinality": "ONE",
           "displayName": "sourceDelivery",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BunkerDeliveryNote.delivery-yields-sample.FuelSample",
+          "linkTypeRid": "ri.BunkerDeliveryNote.delivery-has-sample.FuelSample",
           "objectTypeApiName": "BunkerDeliveryNote",
           "status": "ACTIVE"
         },
@@ -1340,7 +1548,7 @@
           "apiName": "complianceRecords",
           "cardinality": "MANY",
           "displayName": "complianceRecords",
-          "linkTypeRid": "ri.FuelSample.sample-assessed-for-compliance.MarpolComplianceRecord",
+          "linkTypeRid": "ri.FuelSample.sample-assesses-compliance.MarpolComplianceRecord",
           "objectTypeApiName": "MarpolComplianceRecord",
           "status": "ACTIVE"
         }
@@ -1349,7 +1557,7 @@
         "aliases": [],
         "apiName": "FuelSample",
         "datasources": [],
-        "description": "A quality test sample taken from a bunker delivery for laboratory analysis.",
+        "description": "A quality test sample taken from a bunker delivery for laboratory analysis of sulphur, vanadium, and cat fines.",
         "displayName": "Fuel Sample",
         "icon": {
           "color": "#2D72D2",
@@ -1359,12 +1567,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catFinesContentPpm": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FuelSample.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catFinesResultPpm": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CatFinesContentPpm",
-            "rid": "ri.FuelSample.catFinesContentPpm",
+            "displayName": "CatFinesResultPpm",
+            "rid": "ri.FuelSample.catFinesResultPpm",
             "status": {
               "type": "active"
             },
@@ -1431,36 +1651,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sampleCode": {
+          "isQualityPass": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsQualityPass",
+            "rid": "ri.FuelSample.isQualityPass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SampleCode",
-            "rid": "ri.FuelSample.sampleCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FuelSample.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "samplingDate": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FuelSample.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sampleDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SamplingDate",
-            "rid": "ri.FuelSample.samplingDate",
+            "displayName": "SampleDate",
+            "rid": "ri.FuelSample.sampleDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sulphurContentPct": {
+          "sulphurResultPercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SulphurContentPct",
-            "rid": "ri.FuelSample.sulphurContentPct",
+            "displayName": "SulphurResultPercent",
+            "rid": "ri.FuelSample.sulphurResultPercent",
             "status": {
               "type": "active"
             },
@@ -1491,12 +1735,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vanadiumContentPpm": {
+          "vanadiumResultPpm": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "VanadiumContentPpm",
-            "rid": "ri.FuelSample.vanadiumContentPpm",
+            "displayName": "VanadiumResultPpm",
+            "rid": "ri.FuelSample.vanadiumResultPpm",
             "status": {
               "type": "active"
             },
@@ -1513,7 +1757,7 @@
     "MarpolComplianceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1526,7 +1770,7 @@
           "cardinality": "ONE",
           "displayName": "assessedSample",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FuelSample.sample-assessed-for-compliance.MarpolComplianceRecord",
+          "linkTypeRid": "ri.FuelSample.sample-assesses-compliance.MarpolComplianceRecord",
           "objectTypeApiName": "FuelSample",
           "status": "ACTIVE"
         }
@@ -1535,7 +1779,7 @@
         "aliases": [],
         "apiName": "MarpolComplianceRecord",
         "datasources": [],
-        "description": "A record evaluating whether a fuel sample meets MARPOL Annex VI sulphur limits.",
+        "description": "A regulatory compliance record evaluating a vessel's fuel against MARPOL Annex VI sulphur emission thresholds.",
         "displayName": "MARPOL Compliance Record",
         "icon": {
           "color": "#2D72D2",
@@ -1551,6 +1795,18 @@
             },
             "displayName": "AssessmentDate",
             "rid": "ri.MarpolComplianceRecord.assessmentDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarpolComplianceRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1629,12 +1885,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sulphurLimitPct": {
+          "measuredSulphurPercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SulphurLimitPct",
-            "rid": "ri.MarpolComplianceRecord.sulphurLimitPct",
+            "displayName": "MeasuredSulphurPercent",
+            "rid": "ri.MarpolComplianceRecord.measuredSulphurPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarpolComplianceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarpolComplianceRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sulphurLimitPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SulphurLimitPercent",
+            "rid": "ri.MarpolComplianceRecord.sulphurLimitPercent",
             "status": {
               "type": "active"
             },
@@ -1665,12 +1957,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "violationMarginPct": {
+          "violationSeverity": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ViolationMarginPct",
-            "rid": "ri.MarpolComplianceRecord.violationMarginPct",
+            "displayName": "ViolationSeverity",
+            "rid": "ri.MarpolComplianceRecord.violationSeverity",
             "status": {
               "type": "active"
             },
@@ -1687,7 +1979,7 @@
     "SupplierAgreement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1696,9 +1988,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredVessels",
+          "apiName": "suppliedVessels",
           "cardinality": "MANY",
-          "displayName": "coveredVessels",
+          "displayName": "suppliedVessels",
           "linkTypeRid": "ri.SupplierAgreement.supplier-supplies-vessel.Vessel",
           "objectTypeApiName": "Vessel",
           "status": "ACTIVE"
@@ -1708,7 +2000,7 @@
         "aliases": [],
         "apiName": "SupplierAgreement",
         "datasources": [],
-        "description": "A contractual agreement between a bunker supplier and a vessel operator for fuel supply.",
+        "description": "A contractual agreement between a bunker fuel supplier and a vessel operator governing supply terms and pricing.",
         "displayName": "Supplier Agreement",
         "icon": {
           "color": "#2D72D2",
@@ -1718,12 +2010,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "agreementNumber": {
+          "agreedVolumeMetricTons": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AgreedVolumeMetricTons",
+            "rid": "ri.SupplierAgreement.agreedVolumeMetricTons",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgreementNumber",
-            "rid": "ri.SupplierAgreement.agreementNumber",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplierAgreement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractEnd": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ContractEnd",
+            "rid": "ri.SupplierAgreement.contractEnd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ContractStart",
+            "rid": "ri.SupplierAgreement.contractStart",
             "status": {
               "type": "active"
             },
@@ -1736,18 +2064,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SupplierAgreement.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectiveDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveDate",
-            "rid": "ri.SupplierAgreement.effectiveDate",
             "status": {
               "type": "active"
             },
@@ -1790,18 +2106,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiryDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExpiryDate",
-            "rid": "ri.SupplierAgreement.expiryDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1826,12 +2130,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pricingBasis": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PricingBasis",
-            "rid": "ri.SupplierAgreement.pricingBasis",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplierAgreement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplierAgreement.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supplierName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SupplierName",
+            "rid": "ri.SupplierAgreement.supplierName",
             "status": {
               "type": "active"
             },
@@ -1872,7 +2200,7 @@
     "Vessel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1881,19 +2209,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "deliveredBdnRecords",
+          "apiName": "deliveryNotes",
           "cardinality": "MANY",
-          "displayName": "deliveredBdnRecords",
+          "displayName": "deliveryNotes",
           "linkTypeRid": "ri.Vessel.vessel-receives-delivery.BunkerDeliveryNote",
           "objectTypeApiName": "BunkerDeliveryNote",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "consumptionLogEntries",
-          "cardinality": "MANY",
-          "displayName": "consumptionLogEntries",
-          "linkTypeRid": "ri.Vessel.vessel-logs-consumption.FuelConsumptionLog",
-          "objectTypeApiName": "FuelConsumptionLog",
           "status": "ACTIVE"
         },
         {
@@ -1904,13 +2224,39 @@
           "linkTypeRid": "ri.SupplierAgreement.supplier-supplies-vessel.Vessel",
           "objectTypeApiName": "SupplierAgreement",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "consumptionLogs",
+          "cardinality": "MANY",
+          "displayName": "consumptionLogs",
+          "linkTypeRid": "ri.Vessel.vessel-logs-consumption.FuelConsumptionLog",
+          "objectTypeApiName": "FuelConsumptionLog",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bunker-fuel-procurement-to-repository-anchor.Vessel",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bunker-fuel-procurement-to-canonical-parent.Vessel",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "Vessel",
         "datasources": [],
-        "description": "A maritime vessel that consumes bunker fuel and is subject to MARPOL sulphur regulations.",
+        "description": "A maritime vessel that consumes bunker fuel and is subject to MARPOL Annex VI sulphur emission limits.",
         "displayName": "Vessel",
         "icon": {
           "color": "#2D72D2",
@@ -1920,6 +2266,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Vessel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2004,12 +2362,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEcavessel": {
+          "isEcaVessel": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEcavessel",
-            "rid": "ri.Vessel.isEcavessel",
+            "displayName": "IsEcaVessel",
+            "rid": "ri.Vessel.isEcaVessel",
             "status": {
               "type": "active"
             },
@@ -2022,6 +2380,30 @@
             },
             "displayName": "LastSurveyDate",
             "rid": "ri.Vessel.lastSurveyDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Vessel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Vessel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2452,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bunkerFuelProcurementGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "bunkerFuelProcurementGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bunker-fuel-procurement-to-repository-anchor.Vessel",
+          "objectTypeApiName": "Vessel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bunkerFuelProcurementDomainItems",
+          "cardinality": "MANY",
+          "displayName": "bunkerFuelProcurementDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bunker-fuel-procurement-to-canonical-parent.Vessel",
+          "objectTypeApiName": "Vessel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiBunker",
-    "description": "Ontology for maritime bunker fuel delivery, quality testing, MARPOL VI sulphur compliance, and vessel fuel-consumption tracking.",
+    "description": "Domain ontology for maritime bunker fuel procurement covering delivery notes, fuel quality sampling, MARPOL compliance, vessel tracking, and supplier agreements.",
     "displayName": "Bunker Fuel Procurement Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-bunker-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
