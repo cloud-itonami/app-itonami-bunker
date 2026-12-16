@@ -18,18 +18,21 @@ import type {
 
 export namespace FuelSample {
   export type PropertyKeys =
-    | 'catFinesContentPpm'
+    | 'canonicalTargetId'
+    | 'catFinesResultPpm'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sampleCode'
-    | 'samplingDate'
-    | 'sulphurContentPct'
+    | 'isQualityPass'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sampleDate'
+    | 'sulphurResultPercent'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vanadiumContentPpm';
+    | 'vanadiumResultPpm';
 
   export interface Links {
     readonly complianceRecords: MarpolComplianceRecord.ObjectSet;
@@ -40,9 +43,15 @@ export namespace FuelSample {
     /**
      *   property status: active
      *
-     *   display name: 'CatFinesContentPpm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catFinesContentPpm: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatFinesResultPpm'
+     */
+    readonly catFinesResultPpm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +85,33 @@ export namespace FuelSample {
     /**
      *   property status: active
      *
-     *   display name: 'SampleCode'
+     *   display name: 'IsQualityPass'
      */
-    readonly sampleCode: $PropType['string'] | undefined;
+    readonly isQualityPass: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SamplingDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly samplingDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SulphurContentPct'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sulphurContentPct: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SampleDate'
+     */
+    readonly sampleDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SulphurResultPercent'
+     */
+    readonly sulphurResultPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +127,9 @@ export namespace FuelSample {
     /**
      *   property status: active
      *
-     *   display name: 'VanadiumContentPpm'
+     *   display name: 'VanadiumResultPpm'
      */
-    readonly vanadiumContentPpm: $PropType['double'] | undefined;
+    readonly vanadiumResultPpm: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface FuelSample extends $ObjectTypeDefinition {
     strictProps: FuelSample.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FuelSample';
-    description: 'A quality test sample taken from a bunker delivery for laboratory analysis.';
+    description: 'A quality test sample taken from a bunker delivery for laboratory analysis of sulphur, vanadium, and cat fines.';
     displayName: 'Fuel Sample';
     icon: {
       type: 'blueprint';
@@ -148,10 +169,10 @@ export interface FuelSample extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       complianceRecords: $ObjectMetadata.Link<MarpolComplianceRecord, true>;
@@ -164,9 +185,15 @@ export interface FuelSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatFinesContentPpm'
+       *   display name: 'CanonicalTargetId'
        */
-      catFinesContentPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatFinesResultPpm'
+       */
+      catFinesResultPpm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +227,33 @@ export interface FuelSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SampleCode'
+       *   display name: 'IsQualityPass'
        */
-      sampleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isQualityPass: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SamplingDate'
+       *   display name: 'OntologyVerificationState'
        */
-      samplingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SulphurContentPct'
+       *   display name: 'RepositoryAnchorId'
        */
-      sulphurContentPct: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SampleDate'
+       */
+      sampleDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SulphurResultPercent'
+       */
+      sulphurResultPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +269,9 @@ export interface FuelSample extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VanadiumContentPpm'
+       *   display name: 'VanadiumResultPpm'
        */
-      vanadiumContentPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      vanadiumResultPpm: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.FuelSample';
     status: 'ACTIVE';

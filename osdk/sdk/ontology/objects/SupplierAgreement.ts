@@ -17,42 +17,57 @@ import type {
 
 export namespace SupplierAgreement {
   export type PropertyKeys =
-    | 'agreementNumber'
+    | 'agreedVolumeMetricTons'
+    | 'canonicalTargetId'
+    | 'contractEnd'
+    | 'contractStart'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'expiryDate'
     | 'governanceStatus'
     | 'isActive'
-    | 'pricingBasis'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'supplierName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredVessels: Vessel.ObjectSet;
+    readonly suppliedVessels: Vessel.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgreementNumber'
+     *   display name: 'AgreedVolumeMetricTons'
      */
-    readonly agreementNumber: $PropType['string'] | undefined;
+    readonly agreedVolumeMetricTons: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractEnd'
+     */
+    readonly contractEnd: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractStart'
+     */
+    readonly contractStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,12 +89,6 @@ export namespace SupplierAgreement {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -92,9 +101,21 @@ export namespace SupplierAgreement {
     /**
      *   property status: active
      *
-     *   display name: 'PricingBasis'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pricingBasis: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupplierName'
+     */
+    readonly supplierName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SupplierAgreement extends $ObjectTypeDefinition {
     strictProps: SupplierAgreement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupplierAgreement';
-    description: 'A contractual agreement between a bunker supplier and a vessel operator for fuel supply.';
+    description: 'A contractual agreement between a bunker fuel supplier and a vessel operator governing supply terms and pricing.';
     displayName: 'Supplier Agreement';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SupplierAgreement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredVessels: $ObjectMetadata.Link<Vessel, true>;
+      suppliedVessels: $ObjectMetadata.Link<Vessel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +182,33 @@ export interface SupplierAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgreementNumber'
+       *   display name: 'AgreedVolumeMetricTons'
        */
-      agreementNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      agreedVolumeMetricTons: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractEnd'
+       */
+      contractEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractStart'
+       */
+      contractStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,12 +230,6 @@ export interface SupplierAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +242,21 @@ export interface SupplierAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PricingBasis'
+       *   display name: 'OntologyVerificationState'
        */
-      pricingBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupplierName'
+       */
+      supplierName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -14,7 +14,9 @@ export {
   BunkerDeliveryNote,
   FuelConsumptionLog,
   FuelSample,
+  RepositoryAnchor,
   MarpolComplianceRecord,
+  SekaiShushuDomain,
   SupplierAgreement,
   Vessel,
 } from './ontology/objects.js';

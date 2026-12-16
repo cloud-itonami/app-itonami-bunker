@@ -18,16 +18,20 @@ import type {
 export namespace MarpolComplianceRecord {
   export type PropertyKeys =
     | 'assessmentDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompliant'
-    | 'sulphurLimitPct'
+    | 'measuredSulphurPercent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sulphurLimitPercent'
     | 'updatedAt'
     | 'validationDigest'
-    | 'violationMarginPct';
+    | 'violationSeverity';
 
   export interface Links {
     readonly assessedSample: $SingleLinkAccessor<FuelSample>;
@@ -40,6 +44,12 @@ export namespace MarpolComplianceRecord {
      *   display name: 'AssessmentDate'
      */
     readonly assessmentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +89,27 @@ export namespace MarpolComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SulphurLimitPct'
+     *   display name: 'MeasuredSulphurPercent'
      */
-    readonly sulphurLimitPct: $PropType['double'] | undefined;
+    readonly measuredSulphurPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SulphurLimitPercent'
+     */
+    readonly sulphurLimitPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +125,9 @@ export namespace MarpolComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ViolationMarginPct'
+     *   display name: 'ViolationSeverity'
      */
-    readonly violationMarginPct: $PropType['double'] | undefined;
+    readonly violationSeverity: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface MarpolComplianceRecord extends $ObjectTypeDefinition {
     strictProps: MarpolComplianceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MarpolComplianceRecord';
-    description: 'A record evaluating whether a fuel sample meets MARPOL Annex VI sulphur limits.';
+    description: "A regulatory compliance record evaluating a vessel's fuel against MARPOL Annex VI sulphur emission thresholds.";
     displayName: 'MARPOL Compliance Record';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface MarpolComplianceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assessedSample: $ObjectMetadata.Link<FuelSample, false>;
@@ -157,6 +185,12 @@ export interface MarpolComplianceRecord extends $ObjectTypeDefinition {
        *   display name: 'AssessmentDate'
        */
       assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +230,27 @@ export interface MarpolComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SulphurLimitPct'
+       *   display name: 'MeasuredSulphurPercent'
        */
-      sulphurLimitPct: $PropertyDef<'double', 'nullable', 'single'>;
+      measuredSulphurPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SulphurLimitPercent'
+       */
+      sulphurLimitPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,9 +266,9 @@ export interface MarpolComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViolationMarginPct'
+       *   display name: 'ViolationSeverity'
        */
-      violationMarginPct: $PropertyDef<'double', 'nullable', 'single'>;
+      violationSeverity: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MarpolComplianceRecord';
     status: 'ACTIVE';

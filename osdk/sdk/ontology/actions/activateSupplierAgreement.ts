@@ -11,20 +11,32 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateSupplierAgreement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agreementNumber: {
-      displayName: 'AgreementNumber';
+    agreedVolumeMetricTons: {
+      displayName: 'AgreedVolumeMetricTons';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    createdAt: {
-      displayName: 'CreatedAt';
+    contractEnd: {
+      displayName: 'ContractEnd';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    effectiveDate: {
-      displayName: 'EffectiveDate';
+    contractStart: {
+      displayName: 'ContractStart';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,12 +59,6 @@ export namespace activateSupplierAgreement {
       nullable: false;
       type: 'string';
     };
-    expiryDate: {
-      displayName: 'ExpiryDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -65,10 +71,22 @@ export namespace activateSupplierAgreement {
       nullable: true;
       type: 'boolean';
     };
-    pricingBasis: {
-      displayName: 'PricingBasis';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    supplierName: {
+      displayName: 'SupplierName';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,18 @@ export namespace activateSupplierAgreement {
   };
 
   /**
-   * Marks a supplier agreement as active and sets the effective date.
+   * Activates a supplier agreement, making it eligible for bunker fuel deliveries under the contracted terms.
    */
   export interface Params {
-    readonly agreementNumber: ActionParam.PrimitiveType<'string'>;
+    readonly agreedVolumeMetricTons?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractEnd: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly contractStart: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly effectiveDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +123,15 @@ export namespace activateSupplierAgreement {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiryDate: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pricingBasis?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly supplierName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace activateSupplierAgreement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a supplier agreement as active and sets the effective date.
+     * Activates a supplier agreement, making it eligible for bunker fuel deliveries under the contracted terms.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateSupplierAgreement.Params,
@@ -132,29 +156,32 @@ export namespace activateSupplierAgreement {
 }
 
 /**
- * Marks a supplier agreement as active and sets the effective date.
+ * Activates a supplier agreement, making it eligible for bunker fuel deliveries under the contracted terms.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} agreementNumber
+ * @param {ActionParam.PrimitiveType<"double">} [agreedVolumeMetricTons]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} contractEnd
+ * @param {ActionParam.PrimitiveType<"timestamp">} contractStart
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} effectiveDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} expiryDate
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} [pricingBasis]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} supplierName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateSupplierAgreement extends ActionDefinition<activateSupplierAgreement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateSupplierAgreement';
-    description: 'Marks a supplier agreement as active and sets the effective date.';
+    description: 'Activates a supplier agreement, making it eligible for bunker fuel deliveries under the contracted terms.';
     displayName: 'Activate Supplier Agreement';
     modifiedEntities: {
       SupplierAgreement: {
